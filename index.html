@@ -1,159 +1,452 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-<title>Web Development Services</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
-    body {
-      background: #f8f9fa;
-      color: #333;
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 40px 20px;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    header h1 {
-      font-size: 32px;
-      margin-bottom: 10px;
-      color: #222;
-    }
-    header p {
-      font-size: 16px;
-      color: #555;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-    .plans {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      margin-bottom: 60px;
-    }
-    .card {
-      background: white;
-      border-radius: 12px;
-      padding: 28px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-    }
-    .card h2 {
-      font-size: 20px;
-      margin-bottom: 12px;
-    }
-    .price {
-      font-size: 24px;
-      font-weight: bold;
-      color: #007bff;
-      margin: 16px 0;
-    }
-    .card ul {
-      list-style: none;
-      margin: 20px 0;
-    }
-    .card li {
-      padding: 6px 0;
-      font-size: 14px;
-    }
-    .btn {
-      display: inline-block;
-      width: 100%;
-      padding: 12px;
-      background: #007bff;
-      color: white;
-      text-align: center;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: 12px;
-    }
-    footer {
-      text-align: center;
-      font-size: 13px;
-      color: #888;
-      padding: 20px 0;
-      border-top: 1px solid #eee;
-    }
-    .policy-links a {
-      margin: 0 10px;
-      color: #666;
-      text-decoration: none;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Professional Solutions | 专业解决方案服务</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 全局颜色 */
+        :root {
+            --main: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            color: var(--dark);
+            background: var(--light);
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--main);
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--main);
+        }
+
+        /* 语言小按钮 */
+        .lang-switch {
+            padding: 5px 10px;
+            background: var(--main);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        /* 主体容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 横幅 */
+        .banner {
+            margin-top: 70px;
+            min-height: 420px;
+            background: linear-gradient(to right, #1e40af, #3b82f6);
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .banner-content {
+            width: 100%;
+        }
+
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .banner p {
+            font-size: 16px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: white;
+            color: var(--main);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* 板块通用样式 */
+        .section {
+            padding: 60px 0;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: var(--dark);
+        }
+
+        /* 服务介绍 */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .card h3 {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* 优势 */
+        .advantage {
+            background: white;
+        }
+
+        .adv-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            text-align: center;
+        }
+
+        .adv-item {
+            width: 150px;
+        }
+
+        .adv-item h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .adv-item p {
+            font-size: 13px;
+        }
+
+        /* 案例 */
+        .cases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .case-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .case-info {
+            padding: 20px;
+        }
+
+        /* 联系表单 */
+        .contact {
+            background: var(--dark);
+            color: white;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: none;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: var(--main);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* 页脚 */
+        footer {
+            background: #111827;
+            color: var(--gray);
+            text-align: center;
+            padding: 25px 0;
+            font-size: 14px;
+        }
+
+        /* 语言控制 */
+        [lang=zh] {
+            display: none;
+        }
+
+        /* H5 响应式 */
+        @media (max-width: 768px) {
+            .nav-links a {
+                display: none;
+            }
+            .banner h1 {
+                font-size: 26px;
+            }
+            .banner p {
+                font-size: 15px;
+            }
+            .title {
+                font-size: 24px;
+            }
+            .adv-list {
+                gap: 20px;
+            }
+            .adv-item {
+                width: 130px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<div class="container">
-  <header>
-    <h1>Professional Web Development Services</h1>
-    <p>Providing safe, reliable website development and technical support services for small businesses and individuals worldwide.</p>
-  </header>
-
-  <div class="plans">
-    <!-- Basic Service -->
-    <div class="card">
-      <h2>Basic Development</h2>
-      <div class="price">$80 / project</div>
-      <ul>
-        <li>• Simple website building</li>
-        <li>• Page design and layout</li>
-        <li>• Basic function development</li>
-        <li>• 7 days free maintenance</li>
-        <li>• Email technical support</li>
-      </ul>
-      <a href="#" class="btn">Order Now</a>
+<!-- 导航栏 -->
+<header>
+    <div class="nav">
+        <div class="logo">
+            <span lang="zh">解决方案服务</span>
+            <span lang="en">Solutions Service</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home" lang="zh">首页</a>
+            <a href="#home" lang="en">Home</a>
+            <a href="#service" lang="zh">服务</a>
+            <a href="#service" lang="en">Services</a>
+            <a href="#advantage" lang="zh">优势</a>
+            <a href="#advantage" lang="en">Advantages</a>
+            <a href="#case" lang="zh">案例</a>
+            <a href="#case" lang="en">Cases</a>
+            <a href="#contact" lang="zh">联系我们</a>
+            <a href="#contact" lang="en">Contact Us</a>
+            <!-- 语言小按钮 放在联系我们右侧 -->
+            <button class="lang-switch" onclick="switchLang()">EN / 中文</button>
+        </div>
     </div>
+</header>
 
-    <!-- Standard Service -->
-    <div class="card">
-      <h2>Standard Development</h2>
-      <div class="price">$260 / project</div>
-      <ul>
-        <li>• Complete website development</li>
-        <li>• Custom page design</li>
-        <li>• Interactive function development</li>
-        <li>• 15 days free maintenance</li>
-        <li>• Priority technical support</li>
-      </ul>
-      <a href="#" class="btn">Order Now</a>
+<!-- 横幅 -->
+<section class="banner" id="home">
+    <div class="banner-content">
+        <h1 lang="zh">一站式专业解决方案服务</h1>
+        <h1 lang="en">One-Stop Professional Solutions</h1>
+        <p lang="zh">为企业/个人提供定制化、高效、可落地的全方位解决方案，助力业务快速成长与突破</p>
+        <p lang="en">Provide customized, efficient and practical solutions for enterprises & individuals, empowering business growth</p>
+        <a href="#contact" class="btn" lang="zh">立即咨询</a>
+        <a href="#contact" class="btn" lang="en">Consult Now</a>
     </div>
+</section>
 
-    <!-- Premium Service -->
-    <div class="card">
-      <h2>Premium Development</h2>
-      <div class="price">$600 / project</div>
-      <ul>
-        <li>• Full custom website solution</li>
-        <li>• Advanced system development</li>
-        <li>• Free domain & hosting guidance</li>
-        <li>• 30 days free maintenance</li>
-        <li>• 7×24 full technical support</li>
-      </ul>
-      <a href="#" class="btn">Order Now</a>
+<!-- 服务介绍 -->
+<section class="section container" id="service">
+    <h2 class="title" lang="zh">我们提供的解决方案</h2>
+    <h2 class="title" lang="en">Our Solutions</h2>
+    <div class="services">
+        <div class="card">
+            <h3 lang="zh">企业数字化解决方案</h3>
+            <h3 lang="en">Enterprise Digitalization</h3>
+            <p lang="zh">流程优化、系统搭建、数据管理、降本增效</p>
+            <p lang="en">Process optimization, system development, data management</p>
+        </div>
+        <div class="card">
+            <h3 lang="zh">技术研发解决方案</h3>
+            <h3 lang="en">Technology R&D Solutions</h3>
+            <p lang="zh">软件开发、系统集成、技术支持、项目落地</p>
+            <p lang="en">Software development, system integration, technical support</p>
+        </div>
+        <div class="card">
+            <h3 lang="zh">运营管理解决方案</h3>
+            <h3 lang="en">Operation Management</h3>
+            <p lang="zh">策略规划、团队管理、市场推广、效率提升</p>
+            <p lang="en">Strategy planning, team management, marketing, efficiency</p>
+        </div>
     </div>
-  </div>
+</section>
 
-  <footer>
-    <div class="policy-links">
-      <a href="#">Terms of Service</a>
-      <a href="#">Refund Policy</a>
-      <a href="#">Privacy Policy</a>
-      <a href="#">Contact Us</a>
+<!-- 核心优势 -->
+<section class="section advantage" id="advantage">
+    <div class="container">
+        <h2 class="title" lang="zh">我们的核心优势</h2>
+        <h2 class="title" lang="en">Our Core Advantages</h2>
+        <div class="adv-list">
+            <div class="adv-item">
+                <h3 lang="zh">专业经验</h3>
+                <h3 lang="en">Professional Experience</h3>
+                <p lang="zh">多年行业实战经验，方案成熟可靠</p>
+                <p lang="en">Years of industry experience, reliable solutions</p>
+            </div>
+            <div class="adv-item">
+                <h3 lang="zh">定制服务</h3>
+                <h3 lang="en">Customized Service</h3>
+                <p lang="zh">一对一需求分析，量身定制方案</p>
+                <p lang="en">One-on-one analysis, tailored solutions</p>
+            </div>
+            <div class="adv-item">
+                <h3 lang="zh">高效落地</h3>
+                <h3 lang="en">Efficient Implementation</h3>
+                <p lang="zh">快速执行，确保方案按时交付使用</p>
+                <p lang="en">Fast execution, on-time delivery</p>
+            </div>
+            <div class="adv-item">
+                <h3 lang="zh">售后保障</h3>
+                <h3 lang="en">After-Sales Support</h3>
+                <p lang="zh">长期技术支持，持续优化服务</p>
+                <p lang="en">Long-term support, continuous optimization</p>
+            </div>
+        </div>
     </div>
-    <br>
-    © 2026 Web Development Services. All rights reserved.
-  </footer>
-</div>
+</section>
+
+<!-- 成功案例 -->
+<section class="section container" id="case">
+    <h2 class="title" lang="zh">成功案例</h2>
+    <h2 class="title" lang="en">Successful Cases</h2>
+    <div class="cases">
+        <div class="case-card">
+            <div class="case-info">
+                <h3 lang="zh">企业数字化转型项目</h3>
+                <h3 lang="en">Enterprise Digital Transformation</h3>
+                <p lang="zh">帮助传统企业完成线上化升级，效率提升60%</p>
+                <p lang="en">Helped traditional enterprises upgrade online, efficiency +60%</p>
+            </div>
+        </div>
+        <div class="case-card">
+            <div class="case-info">
+                <h3 lang="zh">技术系统开发项目</h3>
+                <h3 lang="en">Technical System Development</h3>
+                <p lang="zh">定制开发管理系统，实现全流程自动化</p>
+                <p lang="en">Custom management system, full-process automation</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 联系我们 -->
+<section class="section contact" id="contact">
+    <div class="container">
+        <h2 class="title" lang="zh">联系我们获取专属方案</h2>
+        <h2 class="title" lang="en">Contact Us for Custom Solutions</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name / 您的姓名" required>
+            <input type="email" placeholder="Your Email / 您的邮箱" required>
+            <input type="text" placeholder="Demand/Industry / 您的需求/行业" required>
+            <textarea rows="5" placeholder="Describe your needs... / 详细描述您的需求..." required></textarea>
+            <button type="submit" lang="zh">提交需求</button>
+            <button type="submit" lang="en">Submit</button>
+        </form>
+        <div style="text-align:center; margin-top:25px; font-size:16px;">
+            <span lang="zh">商务邮箱：</span>
+            <span lang="en">Business Email: </span>
+            <strong>zhx198600@126.com</strong>
+        </div>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer>
+    <p lang="zh">© 2025 专业解决方案服务 | 商务联系：zhx198600@126.com</p>
+    <p lang="en">© 2025 Professional Solutions | Contact: zhx198600@126.com</p>
+</footer>
+
+<script>
+    // 双语切换功能
+    let currentLang = 'en';
+    function switchLang() {
+        currentLang = currentLang === 'en' ? 'zh' : 'en';
+        document.documentElement.lang = currentLang;
+        
+        document.querySelectorAll('[lang=zh]').forEach(el => {
+            el.style.display = currentLang === 'zh' ? 'inline-block' : 'none';
+        });
+        document.querySelectorAll('[lang=en]').forEach(el => {
+            el.style.display = currentLang === 'en' ? 'inline-block' : 'none';
+        });
+    }
+    
+    // 初始化显示英语
+    window.onload = function() {
+        document.querySelectorAll('[lang=zh]').forEach(el => el.style.display = 'none');
+    }
+</script>
 
 </body>
 </html>
